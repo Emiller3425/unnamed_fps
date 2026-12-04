@@ -11,6 +11,7 @@ public class GameEvents : TemplateMonoBeheavior
         current = this;
     }
     public event Action<int, int> OnAmmoChanged;
+    public event Action<Type, int> OnReserveAmmoChanged;
     public event Action<int> OnEquipmentChanged;
     public event Action<int> OnLevelChanged;
     public event Action OnReloadStarted;
@@ -45,11 +46,15 @@ public class GameEvents : TemplateMonoBeheavior
     public event Action<GameObject, Vector3, Vector3, float> OnSpawnLight;
     public event Action<float> OnToggleMinimumCrossHairsWidth;
     public event Action<int> OnBreakMesh;
+    public event Action<Type> OnWeaponEquipped;
     public void AmmoChanged(int currentMag, int currentAmmo)
     {
         OnAmmoChanged?.Invoke(currentMag, currentAmmo);
     }
-
+    public void ReserveAmmoChanged(Type ammoType, int reserveAmmoCount)
+    {
+        OnReserveAmmoChanged?.Invoke(ammoType, reserveAmmoCount);
+    }
     public void EquipmentCountChanged(int currentEquipment)
     {
         OnEquipmentChanged?.Invoke(currentEquipment);
@@ -192,5 +197,10 @@ public class GameEvents : TemplateMonoBeheavior
     public void BreakMesh(int instanceId)
     {
         OnBreakMesh?.Invoke(instanceId);
+    }
+
+    public void WeaponEquipped(Type weaponType)
+    {
+        OnWeaponEquipped?.Invoke(weaponType);
     }
 }

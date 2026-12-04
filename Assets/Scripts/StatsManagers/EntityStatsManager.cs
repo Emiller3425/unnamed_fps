@@ -74,6 +74,42 @@ public class EntityStatsManager : StatsManager, IDamageable, IHealable
         }
     }
 
+    public virtual void PistolAmmoAdded(int pistolAmmoCount)
+    {
+        currentPistolAmmo += pistolAmmoCount;
+        if (currentPistolAmmo > entityStats.GetMaxPistolAmmo())
+        {
+            currentPistolAmmo = entityStats.GetMaxPistolAmmo();
+        }
+    }
+
+    public virtual void SMGAmmoAdded(int SMGAmmoAdded)
+    {
+        currentSMGAmmo += SMGAmmoAdded;
+        if (currentSMGAmmo > entityStats.GetMaxSMGAmmo())
+        {
+            currentSMGAmmo = entityStats.GetMaxSMGAmmo();
+        }
+    }
+
+    public virtual void RifleAmmoAdded(int rifleAmmoAdded)
+    {
+        currentRifleAmmo += rifleAmmoAdded;
+        if (currentRifleAmmo > entityStats.GetMaxRifleAmmo())
+        {
+            currentRifleAmmo = entityStats.GetMaxRifleAmmo();
+        }
+    }
+
+    public virtual void ShotgunAmmoAdded(int shotgunAmmoAdded)
+    {
+        currentShotgunAmmo += shotgunAmmoAdded;
+        if (currentShotgunAmmo > entityStats.GetMaxShotgunAmmo())
+        {
+            currentShotgunAmmo = entityStats.GetMaxShotgunAmmo();
+        }
+    }
+
     protected virtual void HandleDeath(float timeToDestroy)
     {
         Destroy(gameObject, timeToDestroy);

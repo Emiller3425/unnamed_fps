@@ -39,7 +39,7 @@ public class PlayerWeaponInventory : MonoBehaviour
         dropAction.started += OnDrop;
     }
 
-        public void EquipNextWeapon(bool wasDropped)
+    public void EquipNextWeapon(bool wasDropped)
     {
         // Swap or drop weapon
         if (weaponDictionary.Count > 1 || (wasDropped && equippedWeapon != null)) {
@@ -170,6 +170,7 @@ public class PlayerWeaponInventory : MonoBehaviour
         }
 
         UpdateAmmoUI();
+        GameEvents.current.WeaponEquipped(equippedWeapon.GetComponent<PlayerGun>().GetType());
     }
 
     private void UpdateAmmoUI()
