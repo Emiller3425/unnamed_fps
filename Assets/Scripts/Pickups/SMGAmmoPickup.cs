@@ -2,7 +2,7 @@ public class SMGAmmoPickup : Pickup
 {
     public override void HandlePickup()
     {
-        PlayerStatsManager.Instance.smgAmmoAdded(72);
+        PlayerStatsManager.Instance.SMGAmmoAdded(72);
         base.HandlePickup();
     }
 }

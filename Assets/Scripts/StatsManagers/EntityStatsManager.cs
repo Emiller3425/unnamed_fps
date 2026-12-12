@@ -65,18 +65,18 @@ public class EntityStatsManager : StatsManager, IDamageable, IHealable
         }
     }
 
-    public virtual void EquipmentAdded(int equipmentCount)
+    public virtual void EquipmentAdded(int equipmentAdded)
     {
-        currentEquipment += equipmentCount;
+        currentEquipment += equipmentAdded;
         if (currentEquipment > entityStats.GetMaxEquipment())
         {
             currentEquipment = entityStats.GetMaxEquipment();
         }
     }
 
-    public virtual void PistolAmmoAdded(int pistolAmmoCount)
+    public virtual void PistolAmmoAdded(int pistolAmmoAdded)
     {
-        currentPistolAmmo += pistolAmmoCount;
+        currentPistolAmmo += pistolAmmoAdded;
         if (currentPistolAmmo > entityStats.GetMaxPistolAmmo())
         {
             currentPistolAmmo = entityStats.GetMaxPistolAmmo();

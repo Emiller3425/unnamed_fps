@@ -66,17 +66,15 @@ public class PlayerStatsManager : EntityStatsManager
         GameEvents.current.HealthAdded(healing, maxHealth, currentHealth);
     }
 
-    public override void EquipmentAdded(int equipmentCount)
+    public override void EquipmentAdded(int equipmentAdded)
     {
-        base.EquipmentAdded(equipmentCount);
+        base.EquipmentAdded(equipmentAdded);
         GameEvents.current.EquipmentCountChanged(currentEquipment);
     }
-    // TODO: Update AmmoChanged (Ammo ui manager) to always know the current weapon ammo type, that way we can just update the reserve ammo 
-    // if the picked up type is the equipped type, else we do not update
 
-    public override void PistolAmmoAdded(int pistolAmmoCount)
+    public override void PistolAmmoAdded(int pistolAmmoAdded)
     {
-        base.PistolAmmoAdded(pistolAmmoCount);
+        base.PistolAmmoAdded(pistolAmmoAdded);
         GameEvents.current.ReserveAmmoChanged(typeof(IUsesPistolAmmo), currentPistolAmmo);
     }
 
@@ -95,7 +93,7 @@ public class PlayerStatsManager : EntityStatsManager
     public override void ShotgunAmmoAdded(int shotgunAmmoAdded)
     {
         base.ShotgunAmmoAdded(shotgunAmmoAdded);
-        GameEvents.current.ReserveAmmoChanged(typeof(IUsesRifleAmmo), shotgunAmmoAdded);
+        GameEvents.current.ReserveAmmoChanged(typeof(IUsesShotgunAmmo), currentShotgunAmmo);
     }
 
     protected override void HandleDeath(float timeToDestroy)

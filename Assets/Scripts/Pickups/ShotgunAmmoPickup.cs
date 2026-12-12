@@ -2,7 +2,7 @@ public class ShotgunAmmoPickup : Pickup
 {
     public override void HandlePickup()
     {
-        PlayerStatsManager.Instance.ShotgunAmmoPickup(8);
+        PlayerStatsManager.Instance.ShotgunAmmoAdded(8);
         base.HandlePickup();
     }
 }
