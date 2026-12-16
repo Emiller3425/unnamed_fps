@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Drop: MonoBehaviour
 {
-    [SerializeField] private GameObject pickup;
+    [SerializeField] private LootTable lootTable;
     private int parentInstanceId;
     private EntityStatsManager statsManager;
 
@@ -20,18 +20,15 @@ public class Drop: MonoBehaviour
 
     private void HandleDrop(int instanceId)
     {
-        if (instanceId == parentInstanceId)
-        {
-            // Handle Drop Percentage
-            System.Random rng = new System.Random((int)DateTime.Now.Ticks);
-            int randomInt = rng.Next(0, 100);
+        if (instanceId != parentInstanceId || lootTable == null) return;
+        
+        GameObject chosenDrop = lootTable.GetRandomDrop();
 
-            Debug.Log(randomInt);
-            if (randomInt <= 100)
-            {
-                Instantiate(pickup, transform.position + new Vector3(0, 5f, 0), transform.rotation);
-            }
+        if (chosenDrop != null)
+        {
+            Instantiate(chosenDrop, transform.position + new Vector3(0f, 5f, 0f), transform.rotation);
         }
+
     }
 
     private void OnDisable()

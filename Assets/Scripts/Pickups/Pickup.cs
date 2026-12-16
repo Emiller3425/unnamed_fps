@@ -15,7 +15,7 @@ public abstract class Pickup : MonoBehaviour, IPickupable
     protected Collider pickupCollider;
     public void Start()
     {
-        pickupCollider = GetComponent<Collider>();
+        pickupCollider = GetComponent<BoxCollider>();
     }
 
     public virtual void HandlePickup()

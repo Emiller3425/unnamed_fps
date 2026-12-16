@@ -12,5 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3db0a12fa1bc413498cd63f03f5ef4f8, type: 3}
   m_Name: EnemyStats
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  health: 100
-  pistolAmmo: 72
+  currentLevel: 1
+  maxLevel: 100
+  currentHealth: 100
+  maxHealth: 100
+  currentPistolAmmo: 72
+  maxPistolAmmo: 72
+  currentSMGAmmo: 160
+  maxSMGAmmo: 160
+  currentRifleAmmo: 180
+  maxRifleAmmo: 180
+  currentShotgunAmmo: 40
+  maxShotgunAmmo: 40
+  currentEquipment: 5
+  maxEquipment: 99

@@ -18,7 +18,11 @@ MonoBehaviour:
   maxHealth: 100
   currentPistolAmmo: 72
   maxPistolAmmo: 72
-  currentMachineGunAmmo: 160
-  maxMachineGunAmmo: 160
+  currentSMGAmmo: 160
+  maxSMGAmmo: 160
   currentRifleAmmo: 180
   maxRifleAmmo: 180
+  currentShotgunAmmo: 40
+  maxShotgunAmmo: 40
+  currentEquipment: 5
+  maxEquipment: 99
