@@ -38,6 +38,7 @@ public class GameEvents : TemplateMonoBeheavior
     public event Action<GameObject> OnEquipmentPickup;
     public event Action OnScreenResize;
     public event Action<int> OnEntityDeath;
+    public event Action<LootTable, Vector3> OnSpawnDrop;
     public event Action OnPlayerDeath;
     public event Action<Vector3> OnUpdateRespawnPosition;
     public event Action OnLevelEnd;
@@ -164,6 +165,10 @@ public class GameEvents : TemplateMonoBeheavior
     public void EntityDeath(int instanceId)
     {
         OnEntityDeath?.Invoke(instanceId);
+    }
+    public void SpawnDrop(LootTable lootTable, Vector3 position)
+    {
+        OnSpawnDrop?.Invoke(lootTable, position);
     }
     public void PlayerDeath()
     {

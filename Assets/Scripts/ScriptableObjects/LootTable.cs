@@ -15,7 +15,7 @@ public class LootTable : ScriptableObject
     }
 
     [Header("Global Drop Chance")]
-    [Range(0f, 100f)] public float dropChance = 0f;
+    [Range(0f, 100f)] public float dropChance = 75f;
 
     [Header("Possible Drops")]
     public List<DropEntry> possibleDrops = new List<DropEntry>();

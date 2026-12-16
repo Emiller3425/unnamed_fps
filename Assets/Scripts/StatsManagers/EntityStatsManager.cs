@@ -19,6 +19,7 @@ public class EntityStatsManager : StatsManager, IDamageable, IHealable
     protected int maxEquipment;
     protected int currentEquipment;
     protected int instanceId;
+    [SerializeField] protected LootTable lootTable;
     public virtual void Awake()
     {
         // Health
@@ -120,6 +121,7 @@ public class EntityStatsManager : StatsManager, IDamageable, IHealable
     protected virtual void OmitInstanceIdOnDeath()
     {
         GameEvents.current.EntityDeath(instanceId);
+        GameEvents.current.SpawnDrop(lootTable, transform.position);
     }
 
     protected virtual void OnDestroy()
